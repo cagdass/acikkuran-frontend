@@ -99,6 +99,17 @@ const desktopSearch = (props) => {
     }
   };
 
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault()
+        setShowSearch && setShowSearch(false);
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   /* ----------------------------------- */
   /* ---------- QUICK SERCH -------------*/
 
